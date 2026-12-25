@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/whalesky-labs/kwaishop-sdk-golang/releases/latest">
+    <img src="https://img.shields.io/github/v/release/whalesky-labs/kwaishop-sdk-golang"
+         alt="最新版本">
+  </a>
   <a href="go.mod">
     <img src="https://img.shields.io/badge/Go-1.24%2B-00ADD8?logo=go&amp;logoColor=white"
          alt="Go 1.24 及以上">
@@ -58,7 +62,17 @@ go run ./examples/quickstart
 
 ## 安装
 
-在使用 Go Modules 的项目中，可以通过 `replace` 引用本地 SDK。
+在使用 Go Modules 的业务项目中安装 [v0.1.0][release]，需要最新版本时将 `@v0.1.0` 换成 `@latest`。
+
+```sh
+go get github.com/whalesky-labs/kwaishop-sdk-golang@v0.1.0
+```
+
+[release]: https://github.com/whalesky-labs/kwaishop-sdk-golang/releases/tag/v0.1.0
+
+### 本地源码接入
+
+本地开发时，可以通过 `replace` 引用 SDK 源码。
 以下命令从 SDK 仓库根目录开始，在同级目录创建一个示例项目。
 
 ```sh
@@ -68,12 +82,6 @@ go mod init example.com/kwaishop-demo
 sdk=github.com/whalesky-labs/kwaishop-sdk-golang
 go mod edit -replace "$sdk=../kwaishop-sdk-golang"
 go mod edit -require "$sdk@v0.0.0"
-```
-
-模块发布后，可在业务项目中直接安装。
-
-```sh
-go get github.com/whalesky-labs/kwaishop-sdk-golang@latest
 ```
 
 ### 查询订单详情
